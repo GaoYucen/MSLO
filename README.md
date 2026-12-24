@@ -1,0 +1,5 @@
+# Fast and Compact Approximate Shortest-Path Distance Queries on Road Networks
+
+Run `python3 check.py` from the repository root with Python 3.10+ and assertions enabled. No downloads or third-party packages are needed. The script checks 105 aggregate rows, seed coverage, test-set digest agreement and compact index sizes. Each line reports graph ID and mean relative error (%) across seeds 42, 99 and 1234 in this order: Single, Precision, MSLO (Oracle), LandmarkNN and CatBoost. These are uncapped learned baselines. This check does not remeasure latency or rerun training.
+
+The source excerpts under src cover packed layout construction, exact controls, cost measurement and larger graph studies. The dataset-specific build scripts document the original directory layout and assume prebuilt native libraries, RoutingKit, graph extracts, training labels and local helper modules. They are not standalone launchers. Raw inputs, machine-specific builds and intermediate indexes are excluded. See src/wp3 for the Massachusetts snapshot and preprocessing details.
