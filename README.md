@@ -1,5 +1,16 @@
 # Fast and Compact Approximate Shortest-Path Distance Queries on Road Networks
 
-Run `python3 check.py` from the repository root with Python 3.10+ and assertions enabled. No downloads or third-party packages are needed. The script checks 105 aggregate rows, seed coverage, test-set digest agreement and compact index sizes. Each line reports graph ID and mean relative error (%) across seeds 42, 99 and 1234 in this order: Single, Precision, MSLO (Oracle), LandmarkNN and CatBoost. These are uncapped learned baselines. This check does not remeasure latency or rerun training.
+Run `python3 check.py` from the repository root with Python 3.10+ and assertions enabled. No downloads or third-party packages are needed. The script verifies:
 
-The source excerpts under src cover packed layout construction, exact controls, cost measurement and larger graph studies. The dataset-specific build scripts document the original directory layout and assume prebuilt native libraries, RoutingKit, graph extracts, training labels and local helper modules. They are not standalone launchers. Raw inputs, machine-specific builds and intermediate indexes are excluded. See src/wp3 for the Massachusetts snapshot and preprocessing details.
+1. **Development-network accuracy (`seed_results.csv`)**: 105 aggregate rows across seven road networks (`CT`, `DE`, `VT`, `FLA`, `SYD`, `LU`, `NH`) and three paired bootstrap seeds (`42`, `99`, `1234`), checking seed coverage, test-set SHA-256 digest agreement, and the `<= 14 B/v` budget for compact indexes (`Single`, `Precision`, `MSLO`).
+2. **Nine-graph paired HLC benchmark (`hlc_paired_formal02.json`)**: bit-exact verification counts (`3,150,526,132` label entries across `CT`, `DE`, `VT`, `FLA`, `SYD`, `LU`, `NH`, `MA`, and `FL` with 0 fallbacks), test-set digest agreement with `seed_results.csv` on the seven development graphs, serialized sizes (`46.35--91.94 B/v`, `3.3--6.6x` larger than 14 B/v MSLO), and same-process paired query throughput (`1.9--3.1x` faster than our compact HLC implementation).
+
+This verification script checks archived summaries and digests without rerunning training or remeasuring live latency.
+
+## Source layout
+
+- `src/byte_fit`, `src/envelope`, `src/commute20`: packed layout construction, relation selection, exact controls, cost measurement, and US Census LODES commute classification.
+- `src/wp3`, `src/scale27`: large-network scaling studies for Massachusetts (`MA`, 5.14M vertices) and Florida (`FL`, 10.13M vertices) from Geofabrik OSM extracts.
+- `src/hlc`: our compact hub-label compression (`HLC`) implementation (`paired.cpp`, `lowmem.cpp`, `timing.inc`, `build.sh`) built directly over the same HHL labels using DAG subtree sharing, low-indegree pruning, variable-width packing, and a 2048-slot open-addressing hash table (without the original paper's token reordering or greedy flattening).
+
+The dataset-specific build scripts document the original directory layout and assume prebuilt native libraries, RoutingKit, public graph extracts (OpenStreetMap/Geofabrik, DIMACS `FLA`, TNTP `SYD`, US Census LODES 2022), training labels, and local helper modules; raw inputs and multi-GB binary indexes are excluded from GitHub.
