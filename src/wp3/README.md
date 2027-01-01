@@ -1,13 +1,23 @@
-# Massachusetts scaling experiment
+# Massachusetts (`MA`, 5.14M vertices) Scaling Pipeline
 
-Run from research_validation/multi_source in the existing Miniforge experiment environment. Use an empty workspace under ~/research/distance/wp3. The working archive contains the original verified extract and completed indexes. The graph builder expects MAfinal.osm.pbf and MA.md5 there.
+Build and evaluation scripts for the Massachusetts OpenStreetMap network (`MA`).
 
-Source: https://download.geofabrik.de/north-america/us/massachusetts/massachusetts-261214.osm.pbf . OpenStreetMap contributors, ODbL, distributed by Geofabrik. MD5 83b2eedb7e9906a1ab824def02d825a5. SHA256 2e2dc13c5e457eac886287d3f7979c364f7b83e725d1d0e0f0a15cabd415723a. Do not silently substitute a later snapshot.
+## Input Graph
 
-The first import using new_roads/import.cpp retained ferries, with 5,220,869 vertices and 10,328,206 arcs. On the preliminary 330,000 pairs the largest distance was 253,269,430 ms, and 30 distances exceeded the 26-bit field. This run halted before training. For the reported graph roads.cpp excludes route=ferry, highway=ferry and ferry=yes before vertex assignment. It uses the same RoutingKit car directions and speeds, rounds to positive milliseconds, retains the cheapest parallel arc and takes the largest strongly connected component. All splits are generated again from that component. No filtering by OD distance. Use the graph hash to check identical input.
+- **Source**: Geofabrik Massachusetts extract (`massachusetts-261214.osm.pbf`, OpenStreetMap contributors, ODbL), `https://download.geofabrik.de/north-america/us/massachusetts/`
+- **Checksums**:
+  - MD5: `83b2eedb7e9906a1ab824def02d825a5`
+  - SHA-256: `2e2dc13c5e457eac886287d3f7979c364f7b83e725d1d0e0f0a15cabd415723a`
+- **Graph extraction (`roads.cpp`)**: Uses RoutingKit car directions and speeds, excludes ferry edges (`route=ferry`, `highway=ferry`, `ferry=yes`), rounds travel times to positive milliseconds, retains the minimum-weight parallel arc, and extracts the largest strongly connected component.
 
-Prepare the existing project libraries described in REVISION_RUN.md, /tmp/ch16 and /tmp/lide-hubs12. Run bash wp3/compile.sh followed by bash wp3/run.sh once from the multi_source directory. The run marker prevents accidental replacement. The separate preflight and Dijkstra checks can also run after label preparation. Output goes to Distance_Query_v2_20261214/data/MA_wp3.json. Generate the tables and figure overlay there with python3 audit_wp3.py --write, then python3 audit.py and latexmk -pdf main.tex. The revision zip is an incremental source package, not a standalone native environment.
+## Build & Evaluation Workflow
 
-Construction starts from the weighted graph and OD endpoints. Timers exclude OSM parsing, generating the split keys, diagnostic checks and repeated fits. MSLO includes CH construction, CH training labels, all candidate SSSPs, writing candidate codes, grouping, all 14 validation layouts and the final seed-42 fit. Other compact variants share preprocessing. The variants JSON gives incremental times from their shared inputs, including validation over candidate widths for Single. The two exact indexes include the same CH build plus their respective additional passes. Peak RSS values are process high-water marks. The neighbor field of merged CH uses a 32-bit word with 24 bits reserved for the identifier and two direction flags instead of a 24-bit word with 22 bits for the identifier. Rank IDs remain three bytes. No change to MSLO. The source package contains wide.cpp alongside the original merged_ch.cpp for comparison.
+1. Compile native C++ binaries (`roads.cpp`, `wide.cpp`, HHL/CH helpers) via `bash compile.sh`.
+   - `wide.cpp` widens the Merged CH neighbor entry to 32 bits (24-bit vertex ID + 2 direction flags) to accommodate graphs exceeding $2^{22}$ vertices while keeping 3-byte rank IDs.
+2. Run the end-to-end construction and evaluation pipeline via `bash run.sh`.
+3. Optional verification scripts (`check_split.py`, `preflight.py`) check ordered-pair SHA-256 digests, split disjointness, cross-index exact agreement (CH, Merged CH, HHL), and directed Dijkstra spot-checks.
 
-Each test hash covers ordered pairs and exact labels as little-endian int64. The independent sampler reconstructs the exclusion and deduplication rule using a set and checks four specified pairs using directed Dijkstra. The main run calls unified19.context and compares all HHL, CH and merged CH distances for training, validation and test. Only seed 42 is timed. Each round checks all outputs against the expected vectors. Stored memory excludes build-time resident data. Figures use decimal units.
+## Measurement Scope
+
+- Offline build timings start from the weighted SCC graph and OD endpoints, covering CH construction, training labels, candidate SSSPs, candidate code generation, grouping, 14 validation layouts, and the final seed-42 fit.
+- Peak RSS records process high-water marks; deployed serialized sizes report on-disk index bytes excluding build-time scratch structures.

@@ -4,7 +4,7 @@ from pathlib import Path
 rows = list(csv.DictReader(open('seed_results.csv')))
 assert len(rows) == 105
 dev_digests = {}
-print('=== 7-graph MRE summary (seeds 42/99/1234: Single, Precision, MSLO, LandmarkNN, CatBoost) ===')
+print('=== 3-seed bootstrap MRE summary (7 networks: Single, Precision, MSLO, LandmarkNN, CatBoost) ===')
 for g in 'CT DE VT FLA SYD LU NH'.split():
     a = [r for r in rows if r['graph'] == g]
     n = int(a[0]['vertices'])
@@ -25,7 +25,7 @@ assert set(hlc) == set(graphs)
 total_entries = 0
 min_sr, max_sr = float('inf'), 0.0
 min_sp, max_sp = float('inf'), 0.0
-print('\n=== 9-graph paired HLC audit (HLC B/v, HLC us, paired MSLO us, speed ratio, space ratio) ===')
+print('\n=== Nine-graph paired HLC summary (HLC B/v, HLC us, paired MSLO us, speed ratio, space ratio) ===')
 for g in graphs:
     rec = hlc[g]
     n = rec['n']
@@ -54,7 +54,7 @@ ma_fl = json.loads(Path('ma_fl_learned_baselines_20261229.json').read_text())
 t1_wins = t3_wins = t4_wins = t3_cb20 = 0
 best_ratios = []
 all_ratios = []
-print('\n=== 9-graph learned-baseline audit (Tables 1, 3, and 4) ===')
+print('\n=== Nine-graph learned-baseline summary (3-seed, full-data, and <=14 B/v) ===')
 for r in nine:
     g = r['graph']
     n = int(r['vertices'])
@@ -75,8 +75,8 @@ for r in nine:
     best_b = min(nn4, cb4, em4)
     best_ratios.append(best_b / m4)
     all_ratios.extend([nn4 / m4, cb4 / m4, em4 / m4])
-    print(f'{g:3s} T1_MSLO={m1:.3f}%  T3_MSLO={m3:.3f}%  T4_MSLO={m4:.3f}%  best_compressed={best_b:.3f}% ({best_b/m4:.2f}x)')
+    print(f'{g:3s} 3seed={m1:.3f}%  full={m4:.3f}%  best_<=14B={best_b:.3f}% ({best_b/m4:.2f}x)')
 
 assert t1_wins == 7 and t3_wins == 7 and t4_wins == 9 and t3_cb20 == 8
-print(f'\nVerified 9-graph learned baselines: T1={t1_wins}/9, T3={t3_wins}/9 (CatBoost 20/20={t3_cb20}/9), '
-      f'T4={t4_wins}/9 ({min(best_ratios):.2f}--{max(best_ratios):.2f}x vs strongest compressed baseline; up to {max(all_ratios):.2f}x across all three).')
+print(f'\nVerified 9-graph learned baselines: dense wins={t1_wins}/9, <=14 B/v wins={t4_wins}/9 '
+      f'({min(best_ratios):.2f}--{max(best_ratios):.2f}x vs strongest compressed baseline; up to {max(all_ratios):.2f}x across all three).')
