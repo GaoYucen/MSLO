@@ -1,15 +1,17 @@
+from pathlib import Path as _Path
+_native = _Path(__file__).resolve().parents[1] / 'build'
 from train12 import *
 from system_bench import chread
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 def func(lib,name,ins,ret=None):
  c=getattr(lib,name);c.argtypes=ins;c.restype=ret;return c
-hubs=ct.CDLL('/tmp/lide-hubs12.dylib');hub=func(hubs,'intersect',[P,P,I,P])
-rk=ct.CDLL('/tmp/lide-rk12.dylib')
+hubs=ct.CDLL(str(_native / 'lide-hubs12.dylib'));hub=func(hubs,'intersect',[P,P,I,P])
+rk=ct.CDLL(str(_native / 'lide-rk12.dylib'))
 for name,types,ret in [('init',[ct.c_char_p],P),('release',[P],None),('query_init',[P],P),('query_free',[P],None),('pointquery',[P,P,I,P],None)]:func(rk,name,types,ret)
-mc=ct.CDLL('/tmp/lide-mergedch.dylib')
+mc=ct.CDLL(str(_native / 'lide-mergedch.dylib'))
 for name,types,ret in [('allocate',[I],P),('encode',[P,P,I],I),('finish',[P],None),('query',[P,P,P,I,P],None)]:func(mc,name,types,ret)
-tm=ct.CDLL('/tmp/lide-clock12.dylib')
+tm=ct.CDLL(str(_native / 'lide-clock12.dylib'))
 bench=func(tm,'benchmark',[I]*4+[P]*9)
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()

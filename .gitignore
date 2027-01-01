@@ -23,3 +23,7 @@ vendor/
 .DS_Store
 .vscode/
 .idea/
+
+# Legacy three-method executables
+/src/hlc/paired
+/src/hlc/lowmem

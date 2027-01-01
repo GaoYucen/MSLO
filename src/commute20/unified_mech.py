@@ -1,6 +1,8 @@
+from pathlib import Path as _Path
+_native = _Path(__file__).resolve().parents[1] / 'build'
 from build_cost import *
 from statistics import NormalDist
-same=ct.CDLL('/tmp/lide-same14.dylib').same14
+same=ct.CDLL(str(_native / 'lide-same14.dylib')).same14
 same.argtypes=trie.encode13.argtypes;same.restype=I
 def study(g):
  s,ex,q=check(g);u=read(out/(g+'.json'));n=len(s.T)

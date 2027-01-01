@@ -133,8 +133,8 @@ extern "C" void upper17(const B*,const U*,int,float*,int*,double*);
 #error assertions required
 #endif
 int main(int argc, char** argv) {
-    if (argc < 5) {
-        cerr << "Usage: hlc_eval <name> <CH.bin> <hubs.bin> <pairs.bin>\n";
+    if (argc != 7) {
+        cerr << "Usage: " << argv[0] << " <name> <CH.bin> <hubs.bin> <pairs.bin> <index.bin> <output-truth.bin>\n";
         return 1;
     }
     string gname = argv[1];

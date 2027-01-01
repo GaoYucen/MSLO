@@ -1,10 +1,12 @@
+from pathlib import Path as _Path
+_native = _Path(__file__).resolve().parents[1] / 'build'
 import numpy as np
 import ctypes as ct
 P=ct.c_void_p;I=ct.c_int
 def args(*xs):
  assert all(x.flags.c_contiguous for x in xs)
  return [x.ctypes.data for x in xs]
-D=ct.CDLL('/tmp/lide-scd.dylib')
+D=ct.CDLL(str(_native / 'lide-scd.dylib'))
 for fn,ins,res in [(D.encode_table,[P,I,P,I,P],I),(D.verify_table,[P,P,I],None),(D.predict,[P,P,I,P,P],None)]:
  fn.argtypes=ins;fn.restype=res
 def compress(a,k,verify=False):

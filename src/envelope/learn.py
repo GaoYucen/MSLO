@@ -1,6 +1,8 @@
+from pathlib import Path as _Path
+_native = _Path(__file__).resolve().parents[1] / 'build'
 from probe import *
 import heapq
-libtree=ct.CDLL('/tmp/lide-envelope.dylib')
+libtree=ct.CDLL(str(_native / 'lide-envelope.dylib'))
 libtree.decode.argtypes=[P,P,I,P,P];libtree.decode.restype=None
 libtree.split.argtypes=[P,I,I,P,P,I,P];libtree.split.restype=ct.c_double
 dtype=np.dtype([('f','u2'),('child','u2'),('v','f')])

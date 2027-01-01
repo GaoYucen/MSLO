@@ -10,7 +10,7 @@ MSLO answers scalar shortest-path distance queries directly from two compressed 
 
 ## Main Results Across Nine Road Networks
 
-All metrics below are verified by `python3 check.py` against `paired_4way_9graphs.json` (4-way same-process timing across MSLO, Merged CH, HHL, and compact HLC on 100,000 uniform test pairs per graph, 0 exact-index mismatches) and `nine_graphs_learned.csv` (full 200k-pair fits at $\le 14$ B/v):
+MSLO accuracy uses full 200k-pair fits from [the learned-baseline results](nine_graphs_learned.csv). MSLO latency and index sizes use the seed-42 bootstrap index in [the four-way benchmark](paired_4way_9graphs.json). All four methods ran in one process on the same 100,000 ordered test pairs per graph, with zero mismatches among exact indexes.
 
 | Graph | Vertices | MSLO MRE (%) | MSLO Time (μs) | vs. Merged CH (Speed) | vs. HHL (Size) | vs. HLC (Size / Speed) | vs. Best ≤ 14 B/v Learned (MRE) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -36,6 +36,42 @@ Verify all archived digests, byte budgets ($\le 14|V|$), 4-way paired exact-inde
 python3 check.py
 ```
 
+## Replaying the four-way benchmark
+
+The summary checker reads archived results. To rerun the query kernels, build on Apple silicon with macOS, Clang with C++20 support, and a [RoutingKit](https://github.com/RoutingKit/RoutingKit) source checkout containing both `include/` and `src/`. Run these commands from the repository root.
+
+```bash
+export ROUTINGKIT_DIR=/absolute/path/to/RoutingKit
+bash src/hlc/build.sh
+python3 src/hlc/replay.py SYD /path/to/CH.bin /path/to/hubs.bin \
+  /path/to/SYD.pairs /path/to/SYD14.bin /path/to/SYD.d
+```
+
+The example assumes a prepared SYD workload. The repository distributes source, checksums and summary data. Large graph files, indexes, training snapshots and query binaries must be supplied separately. For a given network, use the following mutually consistent inputs.
+
+| Input | Contents |
+| --- | --- |
+| `CH.bin` | RoutingKit contraction hierarchy for the same vertex ordering |
+| `hubs.bin` | HHL labels from `src/external12/hubs.cpp` |
+| `SYD.pairs` | 100,000 ordered pairs, two little-endian uint32 vertex IDs per row |
+| `SYD14.bin` | Seed-42 bootstrap MSLO index, named `MSLO42.bin` on MA and FL |
+| `SYD.d` | 100,000 exact uint32 distances in query order |
+| `SYD.d.mslo` | 100,000 reference float64 predictions beside the truth file, using its name plus `.mslo` |
+
+The runner checks the pair, index and reference SHA-256 digests against [the archive](paired_4way_9graphs.json). It selects the wide CH encoding for MA and FL. The C++ process verifies HHL, HLC and Merged CH against the exact distances and MSLO against its reference predictions, then runs one warmup and five shuffled rounds. JSON on stdout contains the order, measured rounds and medians in microseconds per pair. Compare timings only within the same invocation. The older `paired` and `lowmem` executables are three-method reference tools.
+
+## Building training dependencies
+
+For the macOS training code, install [the Python dependencies](requirements.txt) in a Python 3.11+ environment and set `ROUTINGKIT_DIR` as above. Run the two build scripts sequentially because they share object files.
+
+```bash
+bash src/build_training.sh
+cd src
+python3 -c 'import sys; sys.path.insert(0, "commute20"); import build_cost'
+```
+
+The native libraries for grouping, calibration, prefix allocation, relation selection and evaluation live in `src/build/`. The import check needs no graph data. The historical training drivers assume the working directory is `src/`, with prepared graph files under `~/research/distance/research_validation/multi_source/` or `~/research/distance/wp3/`. Some drivers also use intermediate files in temporary directories. See the per-network scripts for preprocessing steps and file names.
+
 ## Repository Structure
 
 | Path | Description |
@@ -49,10 +85,12 @@ python3 check.py
 | `src/shared_codes/` | Core MSLO codec (`codec.cpp`), candidate generation (`candidates.cpp`), compact graph/CH storage (`compact.cpp`), and encoding utilities |
 | `src/byte_fit/` | Compact `merged_ch.cpp` contraction-hierarchy baseline |
 | `src/external12/` | Exact HHL/CH wrapper (`exact12.py`), hub builder (`hubs.cpp`), and timing harness (`clock.cpp`) |
-| `src/envelope/` | Match-aware landmark grouping and bounded-interval learning (`learn.py`) |
+| `src/envelope/` | Bounded-interval learning (`learn.py`) |
 | `src/unified19/` | Unified training, baseline, and single-landmark control runners |
 | `src/commute20/` | Index serialization, relation selection, timing harnesses, ablations, and LODES evaluation |
-| `src/hlc/` | DAG-compressed hub-labeling (`HLC`) implementation (`lowmem.cpp`, `paired.cpp`, `build.sh`) |
+| `src/joint/` | Landmark layout search and iterative calibration |
+| `src/field17/` | Packed MSLO query kernel and relation selection |
+| `src/hlc/` | Four-way benchmark (`four.cpp`, `replay.py`) and earlier three-method tools |
 | `src/wp3/` | Large-network pipeline for Massachusetts (`MA`, 5.14M vertices); see [`src/wp3/README.md`](src/wp3/README.md) |
 | `src/scale27/` | Large-network pipeline for Florida (`FL`, 10.13M vertices); see [`src/scale27/README.md`](src/scale27/README.md) |
 
