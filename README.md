@@ -12,7 +12,7 @@ MSLO answers scalar shortest-path distance queries directly from two compressed 
 
 All metrics below are verified by `python3 check.py` against `paired_4way_9graphs.json` (4-way same-process timing across MSLO, Merged CH, HHL, and compact HLC on 100,000 uniform test pairs per graph, 0 exact-index mismatches) and `nine_graphs_learned.csv` (full 200k-pair fits at $\le 14$ B/v):
 
-| Graph | $|V|$ | MSLO MRE (%) | MSLO Time ($\mu$s) | vs. Merged CH (Speed) | vs. HHL (Size) | vs. HLC (Size / Speed) | vs. Best $\le 14$ B/v Learned (MRE) |
+| Graph | Vertices | MSLO MRE (%) | MSLO Time (μs) | vs. Merged CH (Speed) | vs. HHL (Size) | vs. HLC (Size / Speed) | vs. Best ≤ 14 B/v Learned (MRE) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **SYD** | 29,405 | 2.479 | 0.30 | 22.5× | 44.1× | 6.6× / 1.9× | 1.78× |
 | **LU** | 626,809 | 2.204 | 0.37 | 26.1× | 53.3× | 3.9× / 2.8× | 1.31× |
