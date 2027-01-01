@@ -65,12 +65,12 @@ python3 check.py
 ## Citation
 
 ```bibtex
-@article{gao2027mslo,
-  author  = {Yucen Gao and Jingru Yang and Xinyu Zhuang and Xikai Wei and Bin Wang and Xiaochun Yang},
-  title   = {Fast and Compact Approximate Shortest-Path Distance Queries on Road Networks},
-  journal = {Proc. VLDB Endow.},
-  volume  = {20},
-  year    = {2027}
+@unpublished{gao2027mslo,
+  author = {Yucen Gao and Jingru Yang and Xinyu Zhuang and Xikai Wei and Bin Wang and Xiaochun Yang},
+  title  = {Fast and Compact Approximate Shortest-Path Distance Queries on Road Networks},
+  note   = {Manuscript under review},
+  year   = {2027},
+  url    = {https://github.com/GaoYucen/MSLO}
 }
 ```
 

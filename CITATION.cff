@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or artifact in your research, please cite the accompanying paper."
+message: "If you use MSLO in your research, please cite this software. The accompanying manuscript is currently under review."
 title: "Fast and Compact Approximate Shortest-Path Distance Queries on Road Networks"
 type: software
 authors:
@@ -23,4 +23,3 @@ authors:
     affiliation: Northeastern University
 repository-code: "https://github.com/GaoYucen/MSLO"
 license: MIT
-year: 2027
