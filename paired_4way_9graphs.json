@@ -1,0 +1,924 @@
+{
+  "SYD": {
+    "n": 29405,
+    "K": 22,
+    "verified_pairs": 100000,
+    "query_sha256": "a95badc774fb2ac29664e78c526a1bbd47288001154c362f0b6172b7661e34b2",
+    "od_sha256": "01c8cf306d0d5ee46a889b5aa694eb5ab18197f75fdefcbfeb3ed3878d89afcb",
+    "mslo_index_sha256": "268dda13c14a597b286702a8e487d890f5bf0121d30b51a65e52195074d608e1",
+    "hlc_build_s": 0.055142416,
+    "hlc_peak_gb": 0.059097088,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      0.5673625,
+      0.541885,
+      0.55826291,
+      0.557115,
+      0.55933167
+    ],
+    "hlc_us": 0.55826291,
+    "hlc_bytes": 2703618,
+    "hlc_bpv": 91.94415915660602,
+    "hlc_output_sha256": "f9342a9315dcc6e25edab72676ac13cf5809d8b072891d3b81ebea5b436b5231",
+    "mslo_rounds": [
+      0.29286458,
+      0.30237625,
+      0.29400166,
+      0.2963375,
+      0.30508792
+    ],
+    "mslo_us": 0.2963375,
+    "mslo_bytes": 411655,
+    "mslo_bpv": 13.999489882673014,
+    "mslo_output_sha256": "cbcb85451fa785f728a8ad2dd8eddffecb7d349f2230c5390a19c7755d3c3527",
+    "hhl_rounds": [
+      0.18975417,
+      0.19089917,
+      0.1885625,
+      0.1838425,
+      0.18951959
+    ],
+    "hhl_us": 0.18951959,
+    "hhl_bytes": 18141296,
+    "hhl_bpv": 616.9459615711613,
+    "hhl_output_sha256": "f9342a9315dcc6e25edab72676ac13cf5809d8b072891d3b81ebea5b436b5231",
+    "ch_rounds": [
+      6.63596292,
+      6.6737775,
+      6.92767708,
+      6.66453834,
+      6.64669083
+    ],
+    "ch_us": 6.66453834,
+    "ch_bytes": 549755,
+    "ch_bpv": 18.69597007311682,
+    "ch_output_sha256": "f9342a9315dcc6e25edab72676ac13cf5809d8b072891d3b81ebea5b436b5231"
+  },
+  "LU": {
+    "n": 626809,
+    "K": 25,
+    "verified_pairs": 100000,
+    "query_sha256": "7ac29ef3dd45b27f5299a477f82c377597eedb7c19305d0a3f3cdd9b972f5828",
+    "od_sha256": "ff22be4c64924f99356f65342ceaef66665b7098298bc9e494ad1bca83c1f0c3",
+    "mslo_index_sha256": "37b6b8277ff2a9605ef33513c6171f3c3e328c398885760d63c3bac54b6cbab7",
+    "hlc_build_s": 0.969119333,
+    "hlc_peak_gb": 0.751140864,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      1.0373,
+      0.96764333,
+      1.0306075,
+      1.03889875,
+      1.07195041
+    ],
+    "hlc_us": 1.0373,
+    "hlc_bytes": 33929899,
+    "hlc_bpv": 54.131161167117895,
+    "hlc_output_sha256": "1b8844a4e92c67945449986fbe774be85f107b22deda842b3e9fa293fc72649b",
+    "mslo_rounds": [
+      0.36240958,
+      0.36572375,
+      0.38068083,
+      0.36717625,
+      0.37012958
+    ],
+    "mslo_us": 0.36717625,
+    "mslo_bytes": 8775321,
+    "mslo_bpv": 13.999992023088373,
+    "mslo_output_sha256": "2acb2e204de1a6f307cb0d7759b613cef8efcfb930aed546015ead5a47142fa4",
+    "hhl_rounds": [
+      0.34854625,
+      0.34265125,
+      0.34533458,
+      0.3461025,
+      0.35121417
+    ],
+    "hhl_us": 0.3461025,
+    "hhl_bytes": 467598936,
+    "hhl_bpv": 745.9990778690159,
+    "hhl_output_sha256": "1b8844a4e92c67945449986fbe774be85f107b22deda842b3e9fa293fc72649b",
+    "ch_rounds": [
+      9.62302833,
+      9.63922166,
+      9.53136833,
+      9.51979125,
+      9.59173333
+    ],
+    "ch_us": 9.59173333,
+    "ch_bytes": 9563145,
+    "ch_bpv": 15.256872508212231,
+    "ch_output_sha256": "1b8844a4e92c67945449986fbe774be85f107b22deda842b3e9fa293fc72649b"
+  },
+  "DE": {
+    "n": 659493,
+    "K": 30,
+    "verified_pairs": 100000,
+    "query_sha256": "8606cdf68282306e30529ce1fe794a14a7b70d0c9cd94cf373fce28c760244c9",
+    "od_sha256": "d1ae143cbdfbf858bcbfe284fc25cd36424b01e6238f4a8f02d27c67961a6345",
+    "mslo_index_sha256": "2cfa8adaf5c9c68ff18aea984ec480b336163b848bda4715f39a55b190e08427",
+    "hlc_build_s": 0.924425166,
+    "hlc_peak_gb": 0.765362176,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      0.99531917,
+      0.95773458,
+      1.59010208,
+      1.00362333,
+      0.984905
+    ],
+    "hlc_us": 0.99531917,
+    "hlc_bytes": 32767222,
+    "hlc_bpv": 49.68547353800571,
+    "hlc_output_sha256": "060ba6dc920a14fc7df55a63c0e9b6f80466d2c6c3884f8bc8a9721f30e459eb",
+    "mslo_rounds": [
+      0.38223334,
+      0.3873675,
+      0.38415417,
+      0.38279417,
+      0.38790708
+    ],
+    "mslo_us": 0.38415417,
+    "mslo_bytes": 9232889,
+    "mslo_bpv": 13.999980287887817,
+    "mslo_output_sha256": "f4aee30d4c58625ab1dfd235a48b91e9f17fae027e66f7785d0bbe0b5d3a802b",
+    "hhl_rounds": [
+      0.372485,
+      0.32829958,
+      0.34620583,
+      0.33129708,
+      0.33526792
+    ],
+    "hhl_us": 0.33526792,
+    "hhl_bytes": 457980240,
+    "hhl_bpv": 694.4429129649594,
+    "hhl_output_sha256": "060ba6dc920a14fc7df55a63c0e9b6f80466d2c6c3884f8bc8a9721f30e459eb",
+    "ch_rounds": [
+      8.04224041,
+      8.068245,
+      7.9803025,
+      7.948905,
+      7.95491333
+    ],
+    "ch_us": 7.9803025,
+    "ch_bytes": 10062415,
+    "ch_bpv": 15.257804101029125,
+    "ch_output_sha256": "060ba6dc920a14fc7df55a63c0e9b6f80466d2c6c3884f8bc8a9721f30e459eb"
+  },
+  "FLA": {
+    "n": 1070376,
+    "K": 71,
+    "verified_pairs": 100000,
+    "query_sha256": "aa2f89fdfa47996de06a0157c28ed01a3875183db256cc8a3eb2c59955a2e7e9",
+    "od_sha256": "8475fa48421bd387381d1255400c016d402ea582abe59a9ac7ff9e04a268786f",
+    "mslo_index_sha256": "6b2c8dd9e33a491ff624033277b25ddae0e04ba354e1c89fe7ab1a0ab6cea3a1",
+    "hlc_build_s": 1.534429583,
+    "hlc_peak_gb": 1.232601088,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      1.599385,
+      1.57330583,
+      1.59058166,
+      1.55918834,
+      1.563605
+    ],
+    "hlc_us": 1.57330583,
+    "hlc_bytes": 49607862,
+    "hlc_bpv": 46.34620170855849,
+    "hlc_output_sha256": "a1d71629065c9cba70ad0dd13e36fd8f032014f12923b4424c6e40de6a23d355",
+    "mslo_rounds": [
+      0.72448625,
+      0.71181209,
+      0.71067292,
+      0.70814541,
+      0.7086525
+    ],
+    "mslo_us": 0.71067292,
+    "mslo_bytes": 14985250,
+    "mslo_bpv": 13.999986920484018,
+    "mslo_output_sha256": "c09f535d55f80e002ff8920a6d67cc91ba1f22a0aeaecef2cc4a75ca0b1455bd",
+    "hhl_rounds": [
+      0.42335209,
+      0.40595875,
+      0.40394458,
+      0.40490583,
+      0.41245625
+    ],
+    "hhl_us": 0.40595875,
+    "hhl_bytes": 630975308,
+    "hhl_bpv": 589.4894018550491,
+    "hhl_output_sha256": "a1d71629065c9cba70ad0dd13e36fd8f032014f12923b4424c6e40de6a23d355",
+    "ch_rounds": [
+      17.82870167,
+      17.95778708,
+      17.84347833,
+      17.78649333,
+      17.83465166
+    ],
+    "ch_us": 17.83465166,
+    "ch_bytes": 18030403,
+    "ch_bpv": 16.844924587247846,
+    "ch_output_sha256": "a1d71629065c9cba70ad0dd13e36fd8f032014f12923b4424c6e40de6a23d355"
+  },
+  "VT": {
+    "n": 1497909,
+    "K": 51,
+    "verified_pairs": 100000,
+    "query_sha256": "7aba1bbcb2530d9f8f4813e1c51514b33c1bd4d71e43db6a4cd99270315f9c05",
+    "od_sha256": "4f9bbb639440e4df510bb9ef70d23bc1eac5d537874b7d5bd2764661b000ff34",
+    "mslo_index_sha256": "4181ce5bc40c138b9f099277f92fc16d5b15c97eb2bb5ca2a48b1ee2141781e7",
+    "hlc_build_s": 2.238789334,
+    "hlc_peak_gb": 1.649147904,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      1.16006792,
+      1.13583,
+      1.1501775,
+      1.156925,
+      1.16505125
+    ],
+    "hlc_us": 1.156925,
+    "hlc_bytes": 76295680,
+    "hlc_bpv": 50.934789763597124,
+    "hlc_output_sha256": "f177c6488f930b6dd79ce84ca83e5d0711d54ee224d821850b8a637824b01288",
+    "mslo_rounds": [
+      0.61570708,
+      0.61074875,
+      0.62135209,
+      0.62071167,
+      0.61716417
+    ],
+    "mslo_us": 0.61716417,
+    "mslo_bytes": 20970721,
+    "mslo_bpv": 13.999996662013514,
+    "mslo_output_sha256": "95a8f31657903bf1c128d3cbe0f86c70778b18da525f1dc5e3cc42feee6cfd74",
+    "hhl_rounds": [
+      0.35135,
+      0.34724625,
+      0.34726417,
+      0.34909208,
+      0.34568542
+    ],
+    "hhl_us": 0.34726417,
+    "hhl_bytes": 947709600,
+    "hhl_bpv": 632.6883675844126,
+    "hhl_output_sha256": "f177c6488f930b6dd79ce84ca83e5d0711d54ee224d821850b8a637824b01288",
+    "ch_rounds": [
+      6.38197375,
+      6.33135541,
+      6.3397675,
+      6.34104916,
+      6.34135833
+    ],
+    "ch_us": 6.34104916,
+    "ch_bytes": 22164039,
+    "ch_bpv": 14.796652533631883,
+    "ch_output_sha256": "f177c6488f930b6dd79ce84ca83e5d0711d54ee224d821850b8a637824b01288"
+  },
+  "NH": {
+    "n": 2217924,
+    "K": 46,
+    "verified_pairs": 100000,
+    "query_sha256": "cf5123a23597def6ad321bc0cb4005baf8c87900b68bc99ce99c3d4f40e78444",
+    "od_sha256": "99071fa6c02ccbbbd92db143328bb34369c89a427dcdc39a3d801e80a0f5ee50",
+    "mslo_index_sha256": "d882e8e3dacd248662bd120efbb06367e7e9efe187d837af2c36f54b4d1d0c3c",
+    "hlc_build_s": 3.440935792,
+    "hlc_peak_gb": 2.900426752,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      1.58452583,
+      1.53337333,
+      1.48183375,
+      1.50233083,
+      1.48494208
+    ],
+    "hlc_us": 1.50233083,
+    "hlc_bytes": 112904077,
+    "hlc_bpv": 50.9052956728905,
+    "hlc_output_sha256": "3f9666a756d252aaddc9e700447f4efe95188839751aef2614cfd7c8c5d85af1",
+    "mslo_rounds": [
+      0.67564916,
+      0.66044458,
+      0.64330375,
+      0.65320958,
+      0.65057375
+    ],
+    "mslo_us": 0.65320958,
+    "mslo_bytes": 31050936,
+    "mslo_bpv": 14.0,
+    "mslo_output_sha256": "091b91099c1916b8763eab19d2ca486599fc93de02c97c40cbf4b6ad0536883b",
+    "hhl_rounds": [
+      0.40693791,
+      0.40926209,
+      0.39995834,
+      0.40160583,
+      0.4073475
+    ],
+    "hhl_us": 0.40693791,
+    "hhl_bytes": 1779531528,
+    "hhl_bpv": 802.3410757086357,
+    "hhl_output_sha256": "3f9666a756d252aaddc9e700447f4efe95188839751aef2614cfd7c8c5d85af1",
+    "ch_rounds": [
+      10.82779459,
+      10.80910834,
+      10.7979725,
+      10.73639542,
+      10.79969625
+    ],
+    "ch_us": 10.79969625,
+    "ch_bytes": 32540821,
+    "ch_bpv": 14.671747544099798,
+    "ch_output_sha256": "3f9666a756d252aaddc9e700447f4efe95188839751aef2614cfd7c8c5d85af1"
+  },
+  "CT": {
+    "n": 2901216,
+    "K": 44,
+    "verified_pairs": 100000,
+    "query_sha256": "362603829d5588c6136e8682f4cb00003abfae21cf59cf9543132b971d955b9e",
+    "od_sha256": "b687c7e6242bcf060b4fa3a223e44d417635ffdbe8b0ab52675525b262a0be9a",
+    "mslo_index_sha256": "00db00f64768903b0b6bf19273f404d83edfabd775428e3fefbe52ad527ef5ce",
+    "hlc_build_s": 5.320523084,
+    "hlc_peak_gb": 4.179050496,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      1.75472125,
+      1.81928541,
+      1.74588792,
+      1.75633125,
+      1.75186875
+    ],
+    "hlc_us": 1.75472125,
+    "hlc_bytes": 151012889,
+    "hlc_bpv": 52.05158423226675,
+    "hlc_output_sha256": "ef405925b1ba9ff2c3d33a573538ba298d9821d2fb755e047c6795a54acdcdb7",
+    "mslo_rounds": [
+      0.64357292,
+      0.64467792,
+      0.64516333,
+      0.650095,
+      0.65499333
+    ],
+    "mslo_us": 0.64516333,
+    "mslo_bytes": 40617016,
+    "mslo_bpv": 13.999997242535544,
+    "mslo_output_sha256": "c2116c059d1f8375c7b08e84bb81da866a2ad03bb4f02d2927f18be558abbdd0",
+    "hhl_rounds": [
+      0.47555167,
+      0.47166459,
+      0.47047333,
+      0.47623,
+      0.47425042
+    ],
+    "hhl_us": 0.47425042,
+    "hhl_bytes": 2862832256,
+    "hhl_bpv": 986.769773777616,
+    "hhl_output_sha256": "ef405925b1ba9ff2c3d33a573538ba298d9821d2fb755e047c6795a54acdcdb7",
+    "ch_rounds": [
+      14.83263125,
+      14.75984208,
+      14.82984041,
+      14.82148542,
+      14.79040125
+    ],
+    "ch_us": 14.82148542,
+    "ch_bytes": 42540935,
+    "ch_bpv": 14.663139524944024,
+    "ch_output_sha256": "ef405925b1ba9ff2c3d33a573538ba298d9821d2fb755e047c6795a54acdcdb7"
+  },
+  "MA": {
+    "n": 5139112,
+    "K": 47,
+    "verified_pairs": 100000,
+    "query_sha256": "e110f1dfd9a554cfcbd3eff66d9cdacbf269b5b5d95820d20b5de783758b2b29",
+    "od_sha256": "34048178414b16ee5fda25f522c4eb0bbcc899b79b52552dca04dc892293e2c0",
+    "mslo_index_sha256": "8a0ce40a18d00e7cbd0caa7e71fc5186f7a8abdeb690dfdbfaab8195650ebdbe",
+    "hlc_build_s": 11.28127625,
+    "hlc_peak_gb": 8.935653376,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      1.99289625,
+      1.96295167,
+      1.97095209,
+      1.9989675,
+      1.98617041
+    ],
+    "hlc_us": 1.98617041,
+    "hlc_bytes": 284304801,
+    "hlc_bpv": 55.32177562971969,
+    "hlc_output_sha256": "dbc50575671535690da09dbc410c4c60c2bfd83a246a9f029dfd094b4b07f7c5",
+    "mslo_rounds": [
+      0.73691666,
+      0.772165,
+      0.72887167,
+      0.73038708,
+      0.7135075
+    ],
+    "mslo_us": 0.73038708,
+    "mslo_bytes": 71947568,
+    "mslo_bpv": 14.0,
+    "mslo_output_sha256": "4a54a1a1981099ee75d8316d155930783e7061ea3390e8a83bdc0df931775cc2",
+    "hhl_rounds": [
+      0.53956667,
+      0.5303275,
+      0.52161208,
+      0.53879125,
+      0.54574625
+    ],
+    "hhl_us": 0.53879125,
+    "hhl_bytes": 5748568480,
+    "hhl_bpv": 1118.5917878419461,
+    "hhl_output_sha256": "dbc50575671535690da09dbc410c4c60c2bfd83a246a9f029dfd094b4b07f7c5",
+    "ch_rounds": [
+      20.1204575,
+      20.06982791,
+      20.14954334,
+      20.11193792,
+      20.09344417
+    ],
+    "ch_us": 20.11193792,
+    "ch_bytes": 86758420,
+    "ch_bpv": 16.881986615586506,
+    "ch_output_sha256": "dbc50575671535690da09dbc410c4c60c2bfd83a246a9f029dfd094b4b07f7c5",
+    "label_s": {
+      "ch": 4.629448916,
+      "hhl": 0.120182584,
+      "hhl_rounds": [
+        0.122608875,
+        0.121336291,
+        0.120182584,
+        0.116127291,
+        0.117034167
+      ]
+    }
+  },
+  "FL": {
+    "n": 10127090,
+    "K": 50,
+    "verified_pairs": 100000,
+    "query_sha256": "68755660e6f9e30ab1d919ff5d0db02091afaf2c493721b7291b98834445d87b",
+    "od_sha256": "e5f92567c85497d2280bccd95f472e40b855d1c40240895d42bc0be0bbc4d829",
+    "mslo_index_sha256": "fcf5e4517cb3865bf97728f817789944612b093552f0dd679a7e6d303a9a2e88",
+    "hlc_build_s": 29.586372625,
+    "hlc_peak_gb": 15.633842176,
+    "hlc_peak_scope": "process ru_maxrss through compression incl CH and mapped HHL, decimal GB",
+    "order": [
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hhl",
+        "ch",
+        "mslo",
+        "hlc"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "hhl",
+        "mslo",
+        "ch"
+      ],
+      [
+        "hlc",
+        "ch",
+        "hhl",
+        "mslo"
+      ]
+    ],
+    "shuffle_seed": 81700,
+    "mismatch": {
+      "ch": 0,
+      "hlc": 0,
+      "hhl": 0,
+      "mslo_vs_reference": 0
+    },
+    "hlc_rounds": [
+      2.32413834,
+      2.31316292,
+      2.31060875,
+      2.31428792,
+      2.2751575
+    ],
+    "hlc_us": 2.31316292,
+    "hlc_bytes": 560972493,
+    "hlc_bpv": 55.393256404357025,
+    "hlc_output_sha256": "a488f0f8a00ae0a531fcea4dc2653995ab5a54f0cfb8365d9d3374f0618cc5f2",
+    "mslo_rounds": [
+      0.80578667,
+      0.77998708,
+      0.79067458,
+      0.79181458,
+      0.7884425
+    ],
+    "mslo_us": 0.79067458,
+    "mslo_bytes": 141779254,
+    "mslo_bpv": 13.999999407529705,
+    "mslo_output_sha256": "e4161b4a06ca650b32dbc2b07b3a2b175ef87caac11da2fd311d71b1bbb39bcb",
+    "hhl_rounds": [
+      0.62798084,
+      0.65954084,
+      0.60811041,
+      0.5881225,
+      0.5927
+    ],
+    "hhl_us": 0.60811041,
+    "hhl_bytes": 12480744792,
+    "hhl_bpv": 1232.411758165475,
+    "hhl_output_sha256": "a488f0f8a00ae0a531fcea4dc2653995ab5a54f0cfb8365d9d3374f0618cc5f2",
+    "ch_rounds": [
+      23.99896917,
+      23.80499583,
+      23.90689167,
+      23.87240709,
+      23.95820417
+    ],
+    "ch_us": 23.90689167,
+    "ch_bytes": 178262277,
+    "ch_bpv": 17.602517307538495,
+    "ch_output_sha256": "a488f0f8a00ae0a531fcea4dc2653995ab5a54f0cfb8365d9d3374f0618cc5f2",
+    "label_s": {
+      "ch": 5.517947875,
+      "hhl": 0.14149175,
+      "hhl_rounds": [
+        9.988457375,
+        0.187426584,
+        0.140547375,
+        0.140783583,
+        0.14149175
+      ]
+    }
+  }
+}
