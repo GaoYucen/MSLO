@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# C++ / Build artifacts
+*.o
+*.so
+*.dylib
+*.a
+build/
+vendor/
+
+# Large local data & prebuilt index binaries
+*.osm.pbf
+*.bin
+*.npz
+*.tmp
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

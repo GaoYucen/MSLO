@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or artifact in your research, please cite the accompanying paper."
+title: "Fast and Compact Approximate Shortest-Path Distance Queries on Road Networks"
+type: software
+authors:
+  - family-names: Gao
+    given-names: Yucen
+    affiliation: Northeastern University
+  - family-names: Yang
+    given-names: Jingru
+    affiliation: Northeastern University
+  - family-names: Zhuang
+    given-names: Xinyu
+    affiliation: Northeastern University
+  - family-names: Wei
+    given-names: Xikai
+    affiliation: Karlsruhe Institute of Technology
+  - family-names: Wang
+    given-names: Bin
+    affiliation: Northeastern University
+  - family-names: Yang
+    given-names: Xiaochun
+    affiliation: Northeastern University
+repository-code: "https://github.com/GaoYucen/MSLO"
+license: MIT
+year: 2027
